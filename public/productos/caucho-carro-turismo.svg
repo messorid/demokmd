@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ececef"/>
+    </linearGradient>
+    <pattern id="rejilla" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#d4d4d8" stroke-width="1" opacity=".45"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#fondo)"/>
+  <rect width="800" height="600" fill="url(#rejilla)"/>
+  <g transform="translate(400.0 300.0)" fill="none" stroke="#3f3f46" stroke-width="7"
+     stroke-linecap="round" stroke-linejoin="round">
+    <circle cx='0' cy='0' r='190'/>
+    <circle cx='0' cy='0' r='120'/>
+    <circle cx='0' cy='0' r='60'/>
+    <path d='M128.0 0.0L182.0 0.0' stroke-width='11'/>
+    <path d='M120.3 43.8L171.0 62.2' stroke-width='11'/>
+    <path d='M98.1 82.3L139.4 117.0' stroke-width='11'/>
+    <path d='M64.0 110.9L91.0 157.6' stroke-width='11'/>
+    <path d='M22.2 126.1L31.6 179.2' stroke-width='11'/>
+    <path d='M-22.2 126.1L-31.6 179.2' stroke-width='11'/>
+    <path d='M-64.0 110.9L-91.0 157.6' stroke-width='11'/>
+    <path d='M-98.1 82.3L-139.4 117.0' stroke-width='11'/>
+    <path d='M-120.3 43.8L-171.0 62.2' stroke-width='11'/>
+    <path d='M-128.0 0.0L-182.0 0.0' stroke-width='11'/>
+    <path d='M-120.3 -43.8L-171.0 -62.2' stroke-width='11'/>
+    <path d='M-98.1 -82.3L-139.4 -117.0' stroke-width='11'/>
+    <path d='M-64.0 -110.9L-91.0 -157.6' stroke-width='11'/>
+    <path d='M-22.2 -126.1L-31.6 -179.2' stroke-width='11'/>
+    <path d='M22.2 -126.1L31.6 -179.2' stroke-width='11'/>
+    <path d='M64.0 -110.9L91.0 -157.6' stroke-width='11'/>
+    <path d='M98.1 -82.3L139.4 -117.0' stroke-width='11'/>
+    <path d='M120.3 -43.8L171.0 -62.2' stroke-width='11'/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="24" y="544" width="128" height="32" rx="4" fill="#d22425"/>
+    <text x="88" y="566" font-size="15" font-weight="bold" fill="#ffffff"
+          text-anchor="middle" letter-spacing="1.5">MUESTRA</text>
+    <text x="776" y="566" font-size="15" fill="#71717a" text-anchor="end"
+          letter-spacing="1">CAUCHOS</text>
+  </g>
+</svg>

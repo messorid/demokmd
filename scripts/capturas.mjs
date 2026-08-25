@@ -26,6 +26,7 @@ const PAGINAS = [
   ["catalogo", "/catalogo"],
   ["catalogo-filtrado", "/catalogo?cat=frenos"],
   ["catalogo-busqueda", "/catalogo?q=bera"],
+  ["catalogo-carro", "/catalogo?v=carro"],
   ["categoria", "/categoria/frenos"],
   ["ficha-con-foto", "/repuesto/pastillas-freno-owen"],
   ["ficha-sin-foto", "/repuesto/carenaje-lateral-owen"],

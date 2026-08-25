@@ -11,8 +11,12 @@ export const faqs = [
     a: "Porque cambian con frecuencia y preferimos darte el precio del día, no uno viejo que ya no vale. Escribes por WhatsApp con la referencia del repuesto y te respondemos precio y disponibilidad al momento.",
   },
   {
-    q: "¿Cómo sé si el repuesto entra en mi moto?",
-    a: "Cada ficha lista los modelos en los que entra. Si el tuyo no aparece o tienes dudas, mándanos por WhatsApp el modelo, el año y una foto de la pieza que vas a sustituir. Te confirmamos antes de que compres.",
+    q: "¿Venden repuestos para carro o solo para moto?",
+    a: "Para las dos. Manejamos línea de carro (Chevrolet, Ford, Toyota, Hyundai) y línea de moto (Bera, Empire, Yamaha, Suzuki). En el catálogo puedes filtrar por línea para ver solo lo que te sirve.",
+  },
+  {
+    q: "¿Cómo sé si el repuesto entra en mi vehículo?",
+    a: "Cada ficha lista los modelos en los que entra. Si el tuyo no aparece o tienes dudas, mándanos por WhatsApp la marca, el modelo, el año y una foto de la pieza que vas a sustituir. Te confirmamos antes de que compres.",
   },
   {
     q: "¿Despachan al interior del país?",

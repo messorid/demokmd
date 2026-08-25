@@ -18,9 +18,15 @@ export type Product = {
   sku: string;
   name: string;
   categorySlug: string;
-  /** Marca del repuesto, no de la moto */
+  /**
+   * Línea a la que pertenece. KMD Motors vende para las dos, y sin este
+   * campo el filtro del catálogo no puede separarlas: quien busca pastillas
+   * para su Aveo no quiere ver las de la Owen 150.
+   */
+  vehiculo: "carro" | "moto";
+  /** Marca del repuesto, no del vehículo */
   brand: string;
-  /** Modelos de moto en los que entra */
+  /** Modelos de vehículo en los que entra */
   fits: string[];
   /** Una línea. Se usa en la tarjeta y en la meta description. */
   summary: string;
@@ -45,6 +51,7 @@ export const products: Product[] = [
     sku: "KMD-MOT-1042",
     name: "Kit de pistón 62 mm Bera BR-150",
     categorySlug: "motor",
+    vehiculo: "moto",
     brand: "Vesrah",
     fits: ["Bera BR-150", "Bera Socialista 150", "Skygo SG150"],
     summary: "Pistón, anillos, pasador y seguros en medida estándar.",
@@ -66,6 +73,7 @@ export const products: Product[] = [
     sku: "KMD-MOT-1088",
     name: "Juego de empacaduras de cilindro Yamaha YBR 125",
     categorySlug: "motor",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Yamaha YBR 125", "Yamaha YBR 125 ED"],
     summary: "Juego completo de empacaduras para desarme de motor.",
@@ -85,6 +93,7 @@ export const products: Product[] = [
     sku: "KMD-MOT-1131",
     name: "Bomba de aceite Suzuki GN 125",
     categorySlug: "motor",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Suzuki GN 125", "Empire Keeway Speed 150"],
     summary: "Bomba de aceite de repuesto con engranaje y eje.",
@@ -106,6 +115,7 @@ export const products: Product[] = [
     sku: "KMD-FRE-2015",
     name: "Pastillas de freno delanteras Empire Owen 150",
     categorySlug: "frenos",
+    vehiculo: "moto",
     brand: "Brakko",
     fits: ["Empire Keeway Owen 150", "Empire Keeway Horse 150"],
     summary: "Juego de pastillas semimetálicas para disco delantero.",
@@ -127,6 +137,7 @@ export const products: Product[] = [
     sku: "KMD-FRE-2044",
     name: "Disco de freno delantero Yamaha YBR 125",
     categorySlug: "frenos",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Yamaha YBR 125"],
     summary: "Disco de acero inoxidable en la medida original.",
@@ -146,6 +157,7 @@ export const products: Product[] = [
     sku: "KMD-FRE-2073",
     name: "Bomba de freno trasera Bera BR-150",
     categorySlug: "frenos",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Bera BR-150", "Bera Socialista 150"],
     summary: "Bomba trasera completa con depósito y manguera.",
@@ -167,6 +179,7 @@ export const products: Product[] = [
     sku: "KMD-TRA-3021",
     name: "Kit de arrastre Suzuki GN 125",
     categorySlug: "transmision",
+    vehiculo: "moto",
     brand: "DID",
     fits: ["Suzuki GN 125", "Suzuki EN 125"],
     summary: "Piñón, corona y cadena en juego completo.",
@@ -187,6 +200,7 @@ export const products: Product[] = [
     sku: "KMD-TRA-3055",
     name: "Cadena de arrastre reforzada 428H",
     categorySlug: "transmision",
+    vehiculo: "moto",
     brand: "DID",
     fits: ["Bera BR-150", "Empire Horse 150", "Yamaha YBR 125", "Suzuki GN 125"],
     summary: "Cadena reforzada de 118 eslabones, con candado.",
@@ -207,6 +221,7 @@ export const products: Product[] = [
     sku: "KMD-TRA-3090",
     name: "Juego de discos de embrague Empire Horse 150",
     categorySlug: "transmision",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Empire Keeway Horse 150", "Empire Keeway Owen 150"],
     summary: "Discos de fricción y separadores para clutch de 150.",
@@ -228,6 +243,7 @@ export const products: Product[] = [
     sku: "KMD-SUS-4012",
     name: "Amortiguadores traseros Empire Owen 150",
     categorySlug: "suspension",
+    vehiculo: "moto",
     brand: "YSS",
     fits: ["Empire Keeway Owen 150", "Empire Keeway Horse 150"],
     summary: "Par de amortiguadores con precarga regulable.",
@@ -249,6 +265,7 @@ export const products: Product[] = [
     sku: "KMD-SUS-4046",
     name: "Barras de suspensión delantera Bera BR-150",
     categorySlug: "suspension",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Bera BR-150"],
     summary: "Par de barras cromadas con retenes nuevos.",
@@ -270,6 +287,7 @@ export const products: Product[] = [
     sku: "KMD-ELE-5008",
     name: "Bobina de encendido Yamaha YBR 125",
     categorySlug: "electrico",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Yamaha YBR 125", "Yamaha XTZ 125"],
     summary: "Bobina con cable y capuchón de bujía incluidos.",
@@ -289,6 +307,7 @@ export const products: Product[] = [
     sku: "KMD-ELE-5033",
     name: "Regulador de voltaje Suzuki GN 125",
     categorySlug: "electrico",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Suzuki GN 125", "Suzuki EN 125"],
     summary: "Regulador rectificador de cinco pines con disipador.",
@@ -308,6 +327,7 @@ export const products: Product[] = [
     sku: "KMD-ELE-5070",
     name: "Batería de gel 12 V 7 Ah para moto",
     categorySlug: "electrico",
+    vehiculo: "moto",
     brand: "Yuasa",
     fits: ["Bera BR-150", "Empire Horse 150", "Yamaha YBR 125", "Suzuki GN 125"],
     summary: "Batería sellada de gel, sin mantenimiento.",
@@ -331,6 +351,7 @@ export const products: Product[] = [
     sku: "KMD-CAR-6019",
     name: "Carenaje lateral Empire Owen 150",
     categorySlug: "carroceria",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Empire Keeway Owen 150"],
     summary: "Par de tapas laterales en ABS, negro para pintar.",
@@ -351,6 +372,7 @@ export const products: Product[] = [
     sku: "KMD-CAR-6052",
     name: "Guardafango delantero Bera BR-150",
     categorySlug: "carroceria",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Bera BR-150", "Bera Socialista 150"],
     summary: "Guardafango en ABS con tornillería incluida.",
@@ -372,6 +394,7 @@ export const products: Product[] = [
     sku: "KMD-CAU-7011",
     name: "Caucho trasero 90/90-17 uso mixto",
     categorySlug: "cauchos",
+    vehiculo: "moto",
     brand: "Kenda",
     fits: ["Bera BR-150", "Empire Horse 150", "Yamaha YBR 125", "Suzuki GN 125"],
     summary: "Labrado mixto para calle y trocha ligera.",
@@ -394,6 +417,7 @@ export const products: Product[] = [
     sku: "KMD-LUB-8004",
     name: "Aceite semisintético 20W-50 para moto 4T",
     categorySlug: "lubricantes",
+    vehiculo: "moto",
     brand: "Motul",
     fits: ["Motores 4 tiempos de 100 a 250 cc"],
     summary: "Litro de 20W-50 apto para embrague húmedo.",
@@ -415,6 +439,7 @@ export const products: Product[] = [
     sku: "KMD-LUB-8038",
     name: "Filtro de aceite para motor 125 y 150",
     categorySlug: "lubricantes",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Yamaha YBR 125", "Suzuki GN 125", "Empire Horse 150"],
     summary: "Filtro de cartucho con empacadura, para cambio de rutina.",
@@ -436,6 +461,7 @@ export const products: Product[] = [
     sku: "KMD-ACC-9007",
     name: "Casco abatible negro mate con visor solar",
     categorySlug: "accesorios",
+    vehiculo: "moto",
     brand: "LS2",
     fits: ["Tallas M, L y XL"],
     summary: "Abatible con doble visor y forro desmontable.",
@@ -456,6 +482,7 @@ export const products: Product[] = [
     sku: "KMD-ACC-9041",
     name: "Par de espejos retrovisores universales",
     categorySlug: "accesorios",
+    vehiculo: "moto",
     brand: "Genérico",
     fits: ["Rosca de 8 mm y 10 mm"],
     summary: "Par con adaptadores para rosca de 8 y 10 mm.",
@@ -466,6 +493,262 @@ export const products: Product[] = [
     specs: [
       { label: "Presentación", value: "Par" },
       { label: "Rosca", value: "8 mm y 10 mm" },
+    ],
+    image: null,
+    stock: "Disponible",
+  },
+
+  /* ==================================================================== */
+  /* LÍNEA CARRO                                                          */
+  /* ==================================================================== */
+
+  {
+    slug: "bomba-agua-optra",
+    sku: "KMD-MOT-1204",
+    name: "Bomba de agua Chevrolet Optra",
+    categorySlug: "motor",
+    vehiculo: "carro",
+    brand: "Genérico",
+    fits: ["Chevrolet Optra", "Chevrolet Optra Limited"],
+    summary: "Bomba de agua con empacadura, reemplazo directo.",
+    description: [
+      "Bomba de agua completa con su empacadura, en la medida original del Optra. Rodamiento sellado y sello mecánico nuevo.",
+      "Si el carro está calentando, la bomba se revisa junto con el termostato y la tapa del radiador. Cambiar solo una de las tres suele devolverte el mismo problema en semanas.",
+    ],
+    specs: [
+      { label: "Montaje", value: "Reemplazo directo" },
+      { label: "Incluye", value: "Empacadura" },
+    ],
+    image: null,
+    stock: "Disponible",
+  },
+  {
+    slug: "pastillas-freno-aveo",
+    sku: "KMD-FRE-2130",
+    name: "Pastillas de freno delanteras Chevrolet Aveo",
+    categorySlug: "frenos",
+    vehiculo: "carro",
+    brand: "Brakko",
+    fits: ["Chevrolet Aveo", "Chevrolet Aveo LT", "Chevrolet Optra"],
+    summary: "Juego de cuatro pastillas cerámicas, poco polvillo.",
+    description: [
+      "Juego de cuatro pastillas cerámicas para el eje delantero del Aveo. Frenan parejo en frío y ensucian mucho menos el rin que las semimetálicas.",
+      "Si el pedal vibra al frenar fuerte, el problema está en el disco, no en la pastilla. Consúltanos antes de cambiar solo una de las dos cosas.",
+    ],
+    specs: [
+      { label: "Posición", value: "Delantera" },
+      { label: "Material", value: "Cerámico" },
+      { label: "Presentación", value: "Juego de 4" },
+    ],
+    image: "/productos/pastillas-freno-aveo.svg",
+    featured: true,
+    stock: "Disponible",
+  },
+  {
+    slug: "disco-freno-fiesta",
+    sku: "KMD-FRE-2166",
+    name: "Disco de freno delantero Ford Fiesta",
+    categorySlug: "frenos",
+    vehiculo: "carro",
+    brand: "Genérico",
+    fits: ["Ford Fiesta Power", "Ford Fiesta Move", "Ford Ka"],
+    summary: "Disco ventilado en la medida original, por unidad.",
+    description: [
+      "Disco de freno delantero ventilado, en la medida original del Fiesta. Se vende por unidad, pero el eje se cambia completo.",
+      "Mide el espesor del que tienes montado antes de pedir: por debajo del mínimo de fábrica no se rectifica, se reemplaza.",
+    ],
+    specs: [
+      { label: "Posición", value: "Delantera" },
+      { label: "Tipo", value: "Ventilado" },
+      { label: "Presentación", value: "Por unidad" },
+    ],
+    image: null,
+    stock: "Por encargo",
+  },
+  {
+    slug: "kit-embrague-aveo",
+    sku: "KMD-TRA-3140",
+    name: "Kit de embrague Chevrolet Aveo",
+    categorySlug: "transmision",
+    vehiculo: "carro",
+    brand: "Valeo",
+    fits: ["Chevrolet Aveo", "Chevrolet Aveo LT"],
+    summary: "Plato, disco y collarín en juego completo.",
+    description: [
+      "Kit de embrague completo: plato de presión, disco de fricción y collarín. Es el juego que pide el taller cuando el clutch empieza a patinar.",
+      "Se cambia completo y aprovechando que la caja está afuera. Volver a entrar por una sola pieza cuesta más en mano de obra que el kit entero.",
+    ],
+    specs: [
+      { label: "Incluye", value: "Plato, disco y collarín" },
+      { label: "Marca", value: "Valeo" },
+    ],
+    image: "/productos/kit-embrague-aveo.svg",
+    featured: true,
+    stock: "Disponible",
+  },
+  {
+    slug: "amortiguadores-aveo",
+    sku: "KMD-SUS-4120",
+    name: "Amortiguadores delanteros Chevrolet Aveo",
+    categorySlug: "suspension",
+    vehiculo: "carro",
+    brand: "Monroe",
+    fits: ["Chevrolet Aveo", "Chevrolet Aveo LT"],
+    summary: "Par de amortiguadores delanteros a gas.",
+    description: [
+      "Par de amortiguadores delanteros a gas para el Aveo. Se venden por par porque cambiar uno solo descuadra la altura y el agarre del eje.",
+      "Si el carro rebota más de una vez al soltar el capó o se hunde al frenar, ya están vencidos. Pregúntanos también por los cauchos de barra estabilizadora.",
+    ],
+    specs: [
+      { label: "Posición", value: "Delantera" },
+      { label: "Tipo", value: "A gas" },
+      { label: "Presentación", value: "Par" },
+    ],
+    image: null,
+    stock: "Disponible",
+  },
+  {
+    slug: "bujias-encendido-carro",
+    sku: "KMD-ELE-5140",
+    name: "Juego de bujías de encendido para carro",
+    categorySlug: "electrico",
+    vehiculo: "carro",
+    brand: "NGK",
+    fits: ["Chevrolet Aveo", "Ford Fiesta", "Toyota Corolla", "Hyundai Accent"],
+    summary: "Juego de cuatro bujías con electrodo de níquel.",
+    description: [
+      "Juego de cuatro bujías con electrodo de níquel y calibre de fábrica. Cubren la mayoría de los motores de cuatro cilindros del parque nacional.",
+      "Se cambian las cuatro a la vez. Dinos marca, modelo y año y te confirmamos la referencia exacta antes de despachar.",
+    ],
+    specs: [
+      { label: "Presentación", value: "Juego de 4" },
+      { label: "Electrodo", value: "Níquel" },
+    ],
+    image: "/productos/bujias-encendido-carro.svg",
+    stock: "Disponible",
+  },
+  {
+    slug: "bateria-carro",
+    sku: "KMD-ELE-5182",
+    name: "Batería 12 V 65 Ah para carro",
+    categorySlug: "electrico",
+    vehiculo: "carro",
+    brand: "Duncan",
+    fits: ["Chevrolet Aveo", "Ford Fiesta", "Toyota Corolla", "Hyundai Accent"],
+    summary: "Batería libre de mantenimiento, cargada y lista.",
+    description: [
+      "Batería de 12 V y 65 Ah, libre de mantenimiento, entregada cargada y lista para montar. Es la medida que cubre la mayor parte de los sedanes compactos.",
+      "Antes de cambiarla, deja que te ayudemos a descartar el alternador: una batería nueva sobre un alternador que no carga dura semanas.",
+    ],
+    specs: [
+      { label: "Voltaje", value: "12 V" },
+      { label: "Capacidad", value: "65 Ah" },
+      { label: "Tipo", value: "Libre de mantenimiento" },
+    ],
+    image: "/productos/bateria-carro.svg",
+    featured: true,
+    stock: "Disponible",
+  },
+  {
+    slug: "espejo-lateral-aveo",
+    sku: "KMD-CAR-6140",
+    name: "Espejo lateral Chevrolet Aveo",
+    categorySlug: "carroceria",
+    vehiculo: "carro",
+    brand: "Genérico",
+    fits: ["Chevrolet Aveo", "Chevrolet Aveo LT"],
+    summary: "Espejo completo con carcasa negra para pintar.",
+    description: [
+      "Espejo lateral completo con carcasa, base y luna, en negro crudo listo para pintar al color del carro. Disponible derecho e izquierdo.",
+      "Al pedirlo, dinos si es manual o eléctrico y de qué lado. Son cuatro combinaciones distintas y es el error más común en este repuesto.",
+    ],
+    specs: [
+      { label: "Material", value: "ABS" },
+      { label: "Acabado", value: "Negro crudo" },
+      { label: "Lados", value: "Derecho e izquierdo" },
+    ],
+    image: null,
+    stock: "Por encargo",
+  },
+  {
+    slug: "caucho-carro-turismo",
+    sku: "KMD-CAU-7120",
+    name: "Caucho 185/65 R15 para turismo",
+    categorySlug: "cauchos",
+    vehiculo: "carro",
+    brand: "Kenda",
+    fits: ["Chevrolet Aveo", "Ford Fiesta", "Toyota Corolla", "Hyundai Accent"],
+    summary: "Medida de mayor rotación en sedanes compactos.",
+    description: [
+      "Caucho radial 185/65 R15 para turismo, sin cámara. Es la medida que más se mueve en el parque de sedanes compactos del país.",
+      "Verifica el flanco del que tienes montado antes de encargar y dinos cuántos necesitas: por juego de cuatro el precio cambia.",
+    ],
+    specs: [
+      { label: "Medida", value: "185/65 R15" },
+      { label: "Tipo", value: "Radial sin cámara" },
+    ],
+    image: "/productos/caucho-carro-turismo.svg",
+    stock: "Disponible",
+  },
+  {
+    slug: "aceite-sintetico-carro",
+    sku: "KMD-LUB-8120",
+    name: "Aceite sintético 5W-30 para carro",
+    categorySlug: "lubricantes",
+    vehiculo: "carro",
+    brand: "Motul",
+    fits: ["Motores a gasolina de 4 cilindros"],
+    summary: "Cuarto de galón de sintético 5W-30 para motor a gasolina.",
+    description: [
+      "Aceite 100% sintético 5W-30 para motor a gasolina, con la especificación que piden la mayoría de los modelos posteriores a 2005.",
+      "Revisa en el manual qué viscosidad pide tu carro antes de comprar. Si trabajas taller o flota, pregúntanos por la paca completa.",
+    ],
+    specs: [
+      { label: "Viscosidad", value: "5W-30" },
+      { label: "Tipo", value: "100% sintético" },
+      { label: "Presentación", value: "Cuarto de galón" },
+    ],
+    image: "/productos/aceite-sintetico-carro.svg",
+    featured: true,
+    stock: "Disponible",
+  },
+  {
+    slug: "filtro-aire-corolla",
+    sku: "KMD-LUB-8158",
+    name: "Filtro de aire Toyota Corolla",
+    categorySlug: "lubricantes",
+    vehiculo: "carro",
+    brand: "Genérico",
+    fits: ["Toyota Corolla", "Toyota Corolla XLi"],
+    summary: "Filtro de panel, cambio de rutina cada servicio.",
+    description: [
+      "Filtro de aire tipo panel en la medida original del Corolla. Se revisa en cada cambio de aceite y se sustituye cuando ya no se limpia soplándolo.",
+      "Un filtro tapado te sube el consumo antes de que notes pérdida de fuerza. Es de los repuestos más baratos y de los que más se descuidan.",
+    ],
+    specs: [
+      { label: "Tipo", value: "Panel" },
+      { label: "Servicio", value: "Cambio de rutina" },
+    ],
+    image: null,
+    stock: "Disponible",
+  },
+  {
+    slug: "limpiaparabrisas-juego",
+    sku: "KMD-ACC-9120",
+    name: "Juego de limpiaparabrisas para carro",
+    categorySlug: "accesorios",
+    vehiculo: "carro",
+    brand: "Bosch",
+    fits: ["Medidas de 14 a 24 pulgadas"],
+    summary: "Par de plumillas con adaptador universal de gancho.",
+    description: [
+      "Par de plumillas con estructura metálica y goma de recambio, con adaptador universal para brazo de gancho. Manejamos de 14 a 24 pulgadas.",
+      "Mide la plumilla que tienes puesta antes de pedir, porque el lado del conductor y el del pasajero casi nunca miden igual.",
+    ],
+    specs: [
+      { label: "Presentación", value: "Par" },
+      { label: "Medidas", value: "De 14 a 24 pulgadas" },
+      { label: "Adaptador", value: "Universal de gancho" },
     ],
     image: null,
     stock: "Disponible",
@@ -520,16 +803,34 @@ export function countByCategory(categorySlug: string): number {
 
 export const featuredProducts = products.filter((p) => p.featured);
 
-/** Marcas de moto presentes en las compatibilidades, para el filtro rápido. */
-export const motoBrands = Array.from(
-  new Set(
-    products.flatMap((p) =>
-      p.fits
-        .filter((f) => /^(Bera|Empire|Yamaha|Suzuki|Skygo)\b/.test(f))
-        .map((f) => f.split(" ")[0])
+export function productsByVehiculo(vehiculo: Product["vehiculo"]): Product[] {
+  return products.filter((p) => p.vehiculo === vehiculo);
+}
+
+/**
+ * Marcas de vehículo presentes en las compatibilidades, separadas por línea
+ * para que el filtro no mezcle "Bera" con "Chevrolet".
+ *
+ * Se derivan del contenido en vez de mantenerse a mano: con 700 referencias,
+ * una lista paralela se desactualiza al primer producto nuevo.
+ */
+const MARCAS_CONOCIDAS =
+  /^(Bera|Empire|Yamaha|Suzuki|Skygo|Chevrolet|Ford|Toyota|Hyundai|Kia|Fiat|Renault|Chery|Mitsubishi)\b/;
+
+function marcasDe(lista: Product[]): string[] {
+  return Array.from(
+    new Set(
+      lista.flatMap((p) =>
+        p.fits.filter((f) => MARCAS_CONOCIDAS.test(f)).map((f) => f.split(" ")[0])
+      )
     )
-  )
-).sort();
+  ).sort();
+}
+
+export const vehicleBrands = {
+  moto: marcasDe(productsByVehiculo("moto")),
+  carro: marcasDe(productsByVehiculo("carro")),
+};
 
 /** Producto relacionado: misma categoría, distinto slug. */
 export function relatedProducts(p: Product, limit = 3): Product[] {

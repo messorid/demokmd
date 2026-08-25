@@ -20,8 +20,8 @@ export const site = {
   /* PENDIENTE CLIENTE: dominio definitivo. Sin barra final. */
   url: "https://kmdmotors.com.ve",
 
-  /** Repuestos y accesorios para moto. Rubro que define el schema. */
-  vertical: "Repuestos y accesorios para motos",
+  /** Rubro. Define el schema y el copy de todo el sitio. */
+  vertical: "Repuestos y accesorios para carro y moto",
 
   /*
     Número entregado por el cliente: 0424-361.22.20.

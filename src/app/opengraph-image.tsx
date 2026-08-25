@@ -51,7 +51,7 @@ export default async function OpengraphImage() {
               Repuestos y accesorios
             </span>
             <span style={{ fontSize: 68, fontWeight: 700, color: "#ffffff", lineHeight: 1.1 }}>
-              para moto
+              para carro y moto
             </span>
             <span style={{ marginTop: 20, fontSize: 31, color: "rgba(255,255,255,0.7)" }}>
               Precios y disponibilidad por WhatsApp

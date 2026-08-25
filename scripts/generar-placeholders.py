@@ -148,6 +148,24 @@ def botella():
     <rect x="-46" y="-10" width="132" height="86" rx="8" stroke-dasharray="12 9"/>"""
 
 
+def bujia():
+    return """    <rect x="-34" y="-190" width="68" height="70" rx="8"/>
+    <path d="M-34 -155h68"/>
+    <path d="M-48 -120h96l-14 60h-68Z"/>
+    <path d="M-40 -60h80v56h-80Z"/>
+    <path d="M-40 -32h80"/>
+    <path d="M-22 -4v50"/>
+    <path d="M22 -4v34h-30"/>
+    <path d="M-22 46h-14"/>"""
+
+
+def parachoques():
+    return """    <path d="M-200 -30h400v70a30 30 0 0 1-30 30h-340a30 30 0 0 1-30-30Z"/>
+    <path d="M-200 10h400"/>
+    <ellipse cx="-120" cy="45" rx="34" ry="18"/>
+    <ellipse cx="120" cy="45" rx="34" ry="18"/>"""
+
+
 def casco():
     return """    <path d="M-160 40a160 160 0 0 1 320 0v46a30 30 0 0 1-30 30h-260a30 30 0 0 1-30-30Z"/>
     <path d="M-116 -10a120 118 0 0 1 232 20"/>
@@ -169,6 +187,14 @@ PIEZAS = {
     "caucho-trasero-mixto": (caucho(), "CAUCHOS"),
     "aceite-semisintetico": (botella(), "LUBRICANTES"),
     "casco-abatible-negro": (casco(), "ACCESORIOS"),
+
+    # --- línea carro ---
+    "pastillas-freno-aveo": (pastilla(), "FRENOS"),
+    "kit-embrague-aveo": (discos(), "TRANSMISION"),
+    "bujias-encendido-carro": (bujia(), "ELECTRICO"),
+    "bateria-carro": (bateria(), "ELECTRICO"),
+    "caucho-carro-turismo": (caucho(), "CAUCHOS"),
+    "aceite-sintetico-carro": (botella(), "LUBRICANTES"),
 }
 
 

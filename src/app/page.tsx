@@ -12,26 +12,51 @@ import { ArrowRight, ClockIcon, TruckIcon, WrenchIcon, CheckIcon } from "@/compo
 
 import { site } from "@/lib/site";
 import { waGeneral } from "@/lib/whatsapp";
-import { featuredProducts, productsByCategory } from "@/lib/products";
-import { categoryBySlug } from "@/lib/categories";
+import { featuredProducts, productsByVehiculo } from "@/lib/products";
 import { faqs } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  // Formato 1 — rubro + mercado principal + marca.
-  title: `Repuestos de moto en ${site.city} | ${site.name}`,
+  /*
+    Formato 1 — rubro + mercado principal + marca.
+    "carro y moto" no cabe con el nombre completo en 60 caracteres, así que
+    se abrevia la MARCA. Nunca el rubro ni la ciudad: esos son los términos
+    por los que la gente busca.
+  */
+  title: `Repuestos de carro y moto en ${site.city} | KMD`,
   description:
-    "Repuestos y accesorios para Bera, Empire, Yamaha y Suzuki. Consulta disponibilidad y precio por WhatsApp, con despacho a todo el país.",
+    "Repuestos para Chevrolet, Ford, Toyota, Bera, Empire y Yamaha. Consulta disponibilidad y precio por WhatsApp, con despacho a todo el país.",
   path: "/",
 });
 
+/*
+  El primer banner lleva el H1 de la portada, así que ahí es donde tiene que
+  quedar claro que se atienden las DOS líneas: carro y moto. El segundo y el
+  tercero bajan a cada una por separado, que es como la gente busca.
+*/
 const banners = [
   {
     eyebrow: "Catálogo por WhatsApp",
-    titulo: `Repuestos y accesorios para moto en ${site.city}`,
+    titulo: `Repuestos para carro y moto en ${site.city}`,
     bajada:
-      "Bera, Empire, Yamaha y Suzuki. Busca la pieza, escríbenos y te damos precio y disponibilidad al momento.",
+      "Dos líneas completas bajo el mismo techo. Busca la pieza, escríbenos y te damos precio y disponibilidad al momento.",
     cta: { texto: "Ver el catálogo", href: "/catalogo" },
+    tono: "carbon" as const,
+  },
+  {
+    eyebrow: "Línea carro",
+    titulo: "Chevrolet, Ford, Toyota y Hyundai",
+    bajada:
+      "Frenos, embragues, amortiguadores, baterías, bujías y filtros para los modelos que más ruedan en el país.",
+    cta: { texto: "Ver repuestos de carro", href: "/catalogo?v=carro" },
+    tono: "rojo" as const,
+  },
+  {
+    eyebrow: "Línea moto",
+    titulo: "Bera, Empire, Yamaha y Suzuki",
+    bajada:
+      "Motor, arrastre, suspensión y accesorios. Lo que se repone seguido lo mantenemos en piso.",
+    cta: { texto: "Ver repuestos de moto", href: "/catalogo?v=moto" },
     tono: "carbon" as const,
   },
   {
@@ -42,19 +67,11 @@ const banners = [
     cta: { texto: "Consultar ahora", href: waGeneral, whatsapp: true },
     tono: "rojo" as const,
   },
-  {
-    eyebrow: "Despacho nacional",
-    titulo: "Estés donde estés, te llega",
-    bajada:
-      `Entrega directa en ${site.areaServed.slice(0, 3).join(", ")} y envío por agencia de encomienda al resto del país.`,
-    cta: { texto: "Cómo comprar", href: "/como-comprar" },
-    tono: "carbon" as const,
-  },
 ];
 
 const ventajas = [
   { icon: ClockIcon, titulo: "Respuesta el mismo día", texto: "En horario de atención" },
-  { icon: WrenchIcon, titulo: "Confirmamos que entra", texto: "Antes de que compres" },
+  { icon: WrenchIcon, titulo: "Carro y moto", texto: "Las dos líneas" },
   { icon: TruckIcon, titulo: "Despacho nacional", texto: "Con número de guía" },
   { icon: CheckIcon, titulo: "Precio del día", texto: "Por WhatsApp, al momento" },
 ];
@@ -63,7 +80,7 @@ const pasos = [
   {
     n: "01",
     titulo: "Ubicas el repuesto",
-    texto: "Busca por nombre, por referencia o por el modelo de tu moto.",
+    texto: "Filtra por carro o moto y busca por nombre, referencia o modelo.",
   },
   {
     n: "02",
@@ -77,8 +94,25 @@ const pasos = [
   },
 ];
 
-/** Categorías que abren carrusel propio en la portada. */
-const destacadas = ["motor", "frenos", "transmision"];
+/*
+  La portada abre un carrusel por LÍNEA, no por categoría.
+
+  Con nueve categorías la página se volvía interminable, y lo primero que
+  necesita resolver alguien que entra es "¿esto es para mi carro o solo para
+  motos?". Las categorías tienen su propia fila de accesos justo arriba.
+*/
+const lineas = [
+  {
+    vehiculo: "carro" as const,
+    titulo: "Repuestos de carro",
+    descripcion: "Frenos, embragues, suspensión, baterías y filtros.",
+  },
+  {
+    vehiculo: "moto" as const,
+    titulo: "Repuestos de moto",
+    descripcion: "Motor, arrastre, suspensión, eléctrico y accesorios.",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -153,19 +187,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* -------------------------------------- carruseles por categoría */}
-        {destacadas.map((slug) => {
-          const cat = categoryBySlug.get(slug);
-          const items = productsByCategory(slug);
-          if (!cat || items.length === 0) return null;
+        {/* ----------------------------------------- carruseles por línea */}
+        {lineas.map((l) => {
+          const items = productsByVehiculo(l.vehiculo);
+          if (items.length === 0) return null;
           return (
             <Carousel
-              key={slug}
-              id={slug}
-              titulo={cat.name}
-              descripcion={cat.teaser}
-              href={`/categoria/${slug}`}
-              hrefLabel="Ver categoría"
+              key={l.vehiculo}
+              id={l.vehiculo}
+              titulo={l.titulo}
+              descripcion={l.descripcion}
+              href={`/catalogo?v=${l.vehiculo}`}
+              hrefLabel="Ver la línea"
             >
               {items.map((p) => (
                 <li key={p.slug} className={carouselItem}>

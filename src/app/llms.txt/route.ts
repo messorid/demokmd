@@ -16,13 +16,13 @@ export const dynamic = "force-static";
 export function GET() {
   const body = `# ${site.name}
 
-> ${site.vertical} en Venezuela. El catálogo no publica precios: cada ficha
-> lleva a WhatsApp, donde se cotiza con el precio del día.
+> ${site.vertical} en ${site.city}, ${site.state}. El catálogo no publica
+> precios: cada ficha lleva a WhatsApp, donde se cotiza con el precio del día.
 
 ## Páginas principales
 
 - [Inicio](${site.url}/): rubro, categorías y repuestos de mayor rotación.
-- [Catálogo](${site.url}/catalogo): buscador por pieza, referencia o modelo de moto.
+- [Catálogo](${site.url}/catalogo): buscador por pieza, referencia o modelo, con filtro por línea (carro / moto), categoría y marca.
 - [Cómo comprar](${site.url}/como-comprar): pedido por WhatsApp, pago, despacho y garantía.
 - [Contacto](${site.url}/contacto): horario de atención y canales.
 - [Privacidad](${site.url}/privacidad): qué datos recoge el sitio.

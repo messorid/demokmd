@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${site.name} — ${site.vertical}`,
     short_name: site.name,
     description:
-      "Catálogo de repuestos y accesorios para moto. Consultas y precios por WhatsApp.",
+      "Catálogo de repuestos y accesorios para carro y moto. Consultas y precios por WhatsApp.",
     start_url: "/",
     display: "standalone",
     background_color: "#f7f7f8",

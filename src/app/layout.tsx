@@ -30,13 +30,13 @@ const barlow = Barlow({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Repuestos de moto en ${site.city} | ${site.name}`,
+    default: `Repuestos de carro y moto en ${site.city} | KMD`,
     // Cada página pone su propio título completo; la plantilla es la red
     // de seguridad para las que no lo hagan.
     template: `%s | ${site.name}`,
   },
   description:
-    "Catálogo de repuestos y accesorios para moto. Consulta disponibilidad y precio por WhatsApp y recibe respuesta el mismo día.",
+    "Catálogo de repuestos y accesorios para carro y moto. Consulta disponibilidad y precio por WhatsApp y recibe respuesta el mismo día.",
   applicationName: site.name,
   authors: [{ name: site.legalName }],
   robots: { index: true, follow: true },

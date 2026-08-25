@@ -22,8 +22,8 @@ export function SiteFooter() {
           <div>
             <Logo height={38} />
             <p className="mt-3 max-w-xs text-sm">
-              {site.vertical}. Consultas y pedidos por WhatsApp, con respuesta el
-              mismo día en horario de atención.
+              {site.vertical}. Consultas y pedidos por WhatsApp, con respuesta
+              el mismo día en horario de atención.
             </p>
 
             <WaButton href={waGeneral} context="footer" className="mt-5">

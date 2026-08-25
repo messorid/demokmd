@@ -12,8 +12,9 @@
 
 ---
 
-- **Vertical:** venta de repuestos y accesorios para moto → schema:
-  `AutoPartsStore` (subtipo real de schema.org; no `LocalBusiness` genérico)
+- **Vertical:** venta de repuestos y accesorios para **carro y moto** →
+  schema: `AutoPartsStore` (subtipo real de schema.org; no `LocalBusiness`
+  genérico). El subtipo ya cubría las dos líneas, no hubo que cambiarlo
 - **Modelo:** catálogo sin precios que termina en WhatsApp. Sin carrito, sin
   pasarela de pago, sin cuentas de usuario
 - **Negocio:** KMD Motors / *PENDIENTE CLIENTE: razón social*
@@ -95,15 +96,40 @@ vez de con un `Offer` sin precio, que Rich Results marca como error.
 **La mayoría de las fichas no tendrá foto.** De ~700 referencias, se asume que
 la minoría llegará fotografiada. Por eso el estado "sin foto" no es un hueco
 gris: es una placa técnica con trama industrial, categoría y SKU. Se ve
-deliberado y la cuadrícula no se rompe. En la demo hay 13 fichas con imagen y
-8 sin imagen justamente para poder ver los dos estados uno al lado del otro.
+deliberado y la cuadrícula no se rompe. En la demo hay 19 fichas con imagen y
+14 sin imagen justamente para poder ver los dos estados uno al lado del otro.
 
 **Las imágenes de la demo son SVG generados**, no fotos. Llevan una etiqueta
 roja "MUESTRA" para que nadie las confunda con producto real. Se generan
 con `python scripts/generar-placeholders.py` y se borran cuando lleguen las
 fotos del cliente.
 
-## Escala: de 21 a 700 referencias
+## Dos líneas: carro y moto
+
+El negocio vende para las dos, y el sitio lo dice desde el H1 de la portada.
+Cómo está resuelto:
+
+- **Un campo `vehiculo` por producto** (`carro` | `moto`) en `products.ts`.
+  Sin él, el filtro no puede separarlas: quien busca pastillas para su Aveo
+  no quiere ver las de la Owen 150.
+- **Las nueve categorías sirven a las dos líneas.** No se duplicó el árbol:
+  dos ramas separadas partirían el enlazado interno y dejarían la mitad de
+  las páginas con tres referencias cada una. Cada intro de categoría nombra
+  ambos vehículos.
+- **Filtro de línea** en el catálogo, como botones excluyentes: un repuesto
+  es de carro o de moto, nunca de los dos.
+- **Las marcas siguen a la línea.** Al elegir "moto" el filtro muestra Bera,
+  Empire, Yamaha y Suzuki; al elegir "carro", Chevrolet, Ford, Toyota y
+  Hyundai. Y al cambiar de línea se limpian las marcas marcadas: dejar
+  "Chevrolet" activo al pasar a moto daría cero resultados sin explicar por
+  qué.
+- **`/catalogo?v=carro` y `?v=moto`** son enlaces directos a cada línea,
+  usados desde los banners y desde los carruseles de la portada.
+
+En la demo hay **21 referencias de moto y 12 de carro**, para que se vean las
+dos líneas pobladas.
+
+## Escala: de 33 a 700 referencias
 
 Lo que hay ahora aguanta hasta unos 700 ítems sin cambios de arquitectura:
 
