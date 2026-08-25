@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ececef"/>
+    </linearGradient>
+    <pattern id="rejilla" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#d4d4d8" stroke-width="1" opacity=".45"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#fondo)"/>
+  <rect width="800" height="600" fill="url(#rejilla)"/>
+  <g transform="translate(400.0 300.0)" fill="none" stroke="#3f3f46" stroke-width="7"
+     stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-150" y="-70" width="130" height="150" rx="12"/>
+    <rect x="-150" y="-70" width="130" height="34" rx="12" stroke-dasharray="10 8"/>
+    <rect x="20" y="-70" width="130" height="150" rx="12"/>
+    <rect x="20" y="-70" width="130" height="34" rx="12" stroke-dasharray="10 8"/>
+    <circle cx="-85" cy="30" r="16"/>
+    <circle cx="85" cy="30" r="16"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="24" y="544" width="128" height="32" rx="4" fill="#d22425"/>
+    <text x="88" y="566" font-size="15" font-weight="bold" fill="#ffffff"
+          text-anchor="middle" letter-spacing="1.5">MUESTRA</text>
+    <text x="776" y="566" font-size="15" fill="#71717a" text-anchor="end"
+          letter-spacing="1">FRENOS</text>
+  </g>
+</svg>

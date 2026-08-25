@@ -1,69 +1,236 @@
-import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
 
-export default function Home() {
+import { WaButton } from "@/components/wa-button";
+import { ProductCard } from "@/components/product-card";
+import { Carousel, carouselItem } from "@/components/carousel";
+import { HeroBanners } from "@/components/sections/hero-banners";
+import { CategoryGrid } from "@/components/sections/category-grid";
+import { FaqList } from "@/components/sections/faq-list";
+import { FinalCta } from "@/components/sections/final-cta";
+import { ArrowRight, ClockIcon, TruckIcon, WrenchIcon, CheckIcon } from "@/components/icons";
+
+import { site } from "@/lib/site";
+import { waGeneral } from "@/lib/whatsapp";
+import { featuredProducts, productsByCategory } from "@/lib/products";
+import { categoryBySlug } from "@/lib/categories";
+import { faqs } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  // Formato 1 — rubro + mercado principal + marca.
+  title: `Repuestos de moto en ${site.city} | ${site.name}`,
+  description:
+    "Repuestos y accesorios para Bera, Empire, Yamaha y Suzuki. Consulta disponibilidad y precio por WhatsApp, con despacho a todo el país.",
+  path: "/",
+});
+
+const banners = [
+  {
+    eyebrow: "Catálogo por WhatsApp",
+    titulo: `Repuestos y accesorios para moto en ${site.city}`,
+    bajada:
+      "Bera, Empire, Yamaha y Suzuki. Busca la pieza, escríbenos y te damos precio y disponibilidad al momento.",
+    cta: { texto: "Ver el catálogo", href: "/catalogo" },
+    tono: "carbon" as const,
+  },
+  {
+    eyebrow: "Sin precios viejos",
+    titulo: "Te damos el precio del día, no el del mes pasado",
+    bajada:
+      "Por eso el catálogo no publica cifras. Preguntas por WhatsApp y te respondemos con lo que vale hoy.",
+    cta: { texto: "Consultar ahora", href: waGeneral, whatsapp: true },
+    tono: "rojo" as const,
+  },
+  {
+    eyebrow: "Despacho nacional",
+    titulo: "Estés donde estés, te llega",
+    bajada:
+      `Entrega directa en ${site.areaServed.slice(0, 3).join(", ")} y envío por agencia de encomienda al resto del país.`,
+    cta: { texto: "Cómo comprar", href: "/como-comprar" },
+    tono: "carbon" as const,
+  },
+];
+
+const ventajas = [
+  { icon: ClockIcon, titulo: "Respuesta el mismo día", texto: "En horario de atención" },
+  { icon: WrenchIcon, titulo: "Confirmamos que entra", texto: "Antes de que compres" },
+  { icon: TruckIcon, titulo: "Despacho nacional", texto: "Con número de guía" },
+  { icon: CheckIcon, titulo: "Precio del día", texto: "Por WhatsApp, al momento" },
+];
+
+const pasos = [
+  {
+    n: "01",
+    titulo: "Ubicas el repuesto",
+    texto: "Busca por nombre, por referencia o por el modelo de tu moto.",
+  },
+  {
+    n: "02",
+    titulo: "Nos escribes",
+    texto: "El botón abre el chat con el nombre y la referencia ya escritos.",
+  },
+  {
+    n: "03",
+    titulo: "Te despachamos",
+    texto: "Precio del día, confirmación de compatibilidad y salida el mismo día.",
+  },
+];
+
+/** Categorías que abren carrusel propio en la portada. */
+const destacadas = ["motor", "frenos", "transmision"];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <HeroBanners banners={banners} />
+
+      {/* Franja de garantías, como la que llevan las tiendas bajo el banner */}
+      <section aria-label="Cómo trabajamos" className="border-b border-line bg-surface">
+        <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 lg:grid-cols-4">
+          {ventajas.map((v) => (
+            <li key={v.titulo} className="flex items-center gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong">
+                <v.icon className="size-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-ink">{v.titulo}</span>
+                <span className="block text-xs text-muted">{v.texto}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:space-y-14 sm:py-12">
+        {/* ------------------------------------------------- categorías */}
+        <section aria-labelledby="categorias-titulo">
+          <div className="mb-4 flex items-end justify-between gap-4">
+            <h2 id="categorias-titulo" className="text-xl font-bold sm:text-2xl">
+              Categorías
+            </h2>
+            <Link
+              href="/catalogo"
+              className="inline-flex min-h-9 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent-strong transition-colors duration-200 hover:text-ink cursor-pointer"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Ver todo
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <CategoryGrid />
+        </section>
+
+        {/* ------------------------------------------------- destacados */}
+        <Carousel
+          id="rotacion"
+          titulo="Lo que más sale"
+          descripcion="Piezas que mantenemos en piso porque se piden todas las semanas."
+          href="/catalogo"
+        >
+          {featuredProducts.map((p, i) => (
+            <li key={p.slug} className={carouselItem}>
+              <ProductCard product={p} priority={i < 2} />
+            </li>
+          ))}
+        </Carousel>
+
+        {/* ------------------------------------------------ bloque promo */}
+        <section className="oscuro grid gap-6 rounded-base bg-ink px-6 py-8 text-white sm:grid-cols-[1.4fr_1fr] sm:items-center sm:px-10">
+          <div>
+            <p className="eyebrow text-white/60">¿Trabajas taller o delivery?</p>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
+              Condiciones distintas para quien compra seguido
+            </h2>
+            <p className="mt-3 max-w-md text-white/75">
+              Dinos qué líneas mueves y armamos la lista con precios de mayor.
+              Aceite y filtros por caja, arrastre por juego.
+            </p>
+          </div>
+          <div className="sm:justify-self-end">
+            <WaButton href={waGeneral} context="promo-mayor" size="lg" className="w-full sm:w-auto">
+              Pedir lista de mayor
+            </WaButton>
+          </div>
+        </section>
+
+        {/* -------------------------------------- carruseles por categoría */}
+        {destacadas.map((slug) => {
+          const cat = categoryBySlug.get(slug);
+          const items = productsByCategory(slug);
+          if (!cat || items.length === 0) return null;
+          return (
+            <Carousel
+              key={slug}
+              id={slug}
+              titulo={cat.name}
+              descripcion={cat.teaser}
+              href={`/categoria/${slug}`}
+              hrefLabel="Ver categoría"
             >
-              Learning
-            </a>{" "}
-            center.
+              {items.map((p) => (
+                <li key={p.slug} className={carouselItem}>
+                  <ProductCard product={p} />
+                </li>
+              ))}
+            </Carousel>
+          );
+        })}
+
+        {/* ---------------------------------------------------- proceso */}
+        <section aria-labelledby="proceso-titulo">
+          <h2 id="proceso-titulo" className="text-xl font-bold sm:text-2xl">
+            Del catálogo al chat en tres pasos
+          </h2>
+          <ol className="mt-5 grid gap-4 sm:grid-cols-3">
+            {pasos.map((p) => (
+              <li key={p.n} className="rounded-base border-t-2 border-accent bg-surface p-4">
+                <span className="sku text-sm font-bold text-accent-strong">{p.n}</span>
+                <h3 className="mt-1.5 text-base font-semibold">{p.titulo}</h3>
+                <p className="mt-1 text-sm text-muted">{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ------------------------------------------------------ zonas */}
+        <section aria-labelledby="zonas-titulo">
+          <h2 id="zonas-titulo" className="text-xl font-bold sm:text-2xl">
+            Dónde despachamos
+          </h2>
+          <p className="mt-2 max-w-xl text-sm text-muted">
+            Entrega directa en estas zonas y envío por agencia de encomienda al
+            resto del país.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {site.areaServed.map((zona) => (
+              <li
+                key={zona}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink"
+              >
+                <CheckIcon className="size-4 text-accent-strong" />
+                {zona}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* -------------------------------------------------------- faq */}
+        <section aria-labelledby="faq-titulo" className="mx-auto w-full max-w-3xl">
+          <h2 id="faq-titulo" className="mb-4 text-xl font-bold sm:text-2xl">
+            Lo que más nos preguntan
+          </h2>
+          <FaqList items={faqs.slice(0, 3)} />
+          <Link
+            href="/como-comprar"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink transition-colors duration-200 hover:text-accent-strong cursor-pointer"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Ver pago, despacho y garantía
+            <ArrowRight className="size-4" />
+          </Link>
+        </section>
+
+        <FinalCta context="home-cierre" />
+      </div>
+    </>
   );
 }

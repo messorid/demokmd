@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Sistema visual — KMD Motors
+
+  La paleta sale del logo del cliente, muestreada píxel a píxel de
+  public/logo.jpeg: carbón #2E2E2E, rojo #D22425 y blanco. No se inventó
+  nada alrededor: la estructura usa grises neutros del mismo temple que el
+  carbón, no grises azulados, para que el logo no cante contra el fondo.
+
+  Contraste:
+    · blanco sobre #D22425 ......... 5.2:1  AA
+    · #B01D1E sobre blanco ......... 7.0:1  AA / AAA
+    · #2E2E2E sobre #F7F7F8 ....... 13.2:1  AA / AAA
+    · #D22425 sobre #2E2E2E ........ 2.6:1  NO PASA
+
+  Esa última es la razón de la regla que gobierna todo el sitio: sobre
+  carbón el rojo aparece como BLOQUE (barras, rellenos, el propio logo),
+  nunca como color de texto ni de icono. Es exactamente lo que hace el logo.
+*/
+
+@theme {
+  /* Estructura — neutros templados, a juego con el carbón del logo */
+  --color-ink: #2e2e2e;
+  --color-ink-soft: #3d3d3d;
+  --color-body: #3f3f46;
+  --color-muted: #52525b;
+  --color-steel: #71717a;
+  --color-line: #e4e4e7;
+  --color-line-strong: #d4d4d8;
+  --color-surface: #ffffff;
+  --color-bg: #f7f7f8;
+  --color-bg-alt: #f0f0f2;
+
+  /* Marca — el rojo del logo */
+  --color-accent: #d22425;
+  /* Variante para texto rojo sobre fondo claro y para hover de botón */
+  --color-accent-strong: #b01d1e;
+  --color-accent-soft: #fdf2f2;
+  --color-on-accent: #ffffff;
+
+  /* WhatsApp. Se reserva al botón flotante de móvil: ahí el verde de la
+     plataforma es una señal reconocible. En línea, junto al rojo de marca,
+     pelearía por la atención, así que los CTA del cuerpo van en rojo. */
+  --color-wa: #25d366;
+  --color-wa-strong: #1ebe5b;
+  --color-on-wa: #04301a;
+
+  --radius-base: 0.375rem;
+
+  --font-display: var(--font-syncopate), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-barlow), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    /*
+      Los carruseles son contenedores de scroll con snap. Chromium infla el
+      scrollWidth del documento con su contenido aunque no se pueda desplazar
+      la página (scrollX se queda en 0), y eso rompe las capturas a página
+      completa y puede convertirse en scroll real en otros motores.
+
+      `clip` y no `hidden`: `hidden` crearía un contenedor de scroll en body
+      y dejaría de funcionar el position:sticky de la cabecera. `clip`
+      recorta sin crear ese contenedor.
+
+      OJO: esto NO tapa el caso de un `sr-only` sin ancestro posicionado.
+      `sr-only` es position:absolute; sin un `relative` encima se ancla al
+      bloque contenedor inicial, se escapa del carrusel Y de este clip, y
+      estira el documento. Por eso los componentes que llevan sr-only dentro
+      (botones, tarjetas, flechas) van marcados `relative` en su raíz.
+    */
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Foco visible en todo lo interactivo. No se elimina nunca. */
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* La cabecera es fija: cualquier ancla debe frenar por debajo de ella.
+     --header-h la publica SiteHeader con su altura real. */
+  [id] {
+    scroll-margin-top: calc(var(--header-h, 0px) + 1rem);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /*
+    Bloques de fondo carbón: cabecera, pie, hero y cierres.
+
+    1. Los encabezados heredan el color del bloque. La regla base los pinta
+       de --color-ink, que ES el carbón del fondo: sin esto, un <h1> dentro
+       de un bloque oscuro sale invisible y no se nota hasta abrir la
+       página. Que dependa de .oscuro y no de acordarse de poner text-white
+       en cada encabezado es justamente el punto.
+    2. El anillo de foco pasa a blanco: sobre carbón el rojo se queda en
+       2.6:1, por debajo del 3:1 que pide WCAG 2.2.
+  */
+  .oscuro h1,
+  .oscuro h2,
+  .oscuro h3,
+  .oscuro h4 {
+    color: inherit;
+  }
+
+  .oscuro :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  /* Etiqueta corta en display. Syncopate solo en tramos cortos: es una
+     tipografía de titular, ilegible en párrafo. */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sku {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  /* Trama diagonal de la tarjeta sin foto. Es el estado normal del
+     catálogo real, no una excepción: tiene que verse resuelto. */
+  .hazard {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-bg-alt) 0 10px,
+      var(--color-surface) 10px 20px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
